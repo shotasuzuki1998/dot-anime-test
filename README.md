@@ -1,4 +1,4 @@
-# 🎮 Pixel RPG - Phaser + FastAPI
+# 🎮 Pixel RPG - Phaser + FastAPI + TypeScript
 
 Phaserでドット絵RPGをブラウザ表示、FastAPIでAPIを提供するプロジェクトです。
 
@@ -12,22 +12,24 @@ pixel-rpg-phaser/
 │   ├── Dockerfile
 │   └── postCreateCommand.sh   # 初期セットアップ
 │
-├── backend/                   # FastAPI
-│   ├── pyproject.toml
-│   ├── poetry.lock
+├── backend/                   # FastAPI (Python)
+│   ├── requirements.txt
 │   └── app/
 │       ├── main.py            # エントリーポイント
 │       └── api/
 │           └── game.py        # ゲームAPI
 │
-├── frontend/                  # Phaser + Vite
+├── frontend/                  # Phaser + Vite + TypeScript
 │   ├── package.json
-│   ├── vite.config.js
+│   ├── tsconfig.json          # TypeScript設定
+│   ├── vite.config.ts
 │   ├── index.html
 │   └── src/
-│       ├── main.js            # Phaserエントリー
+│       ├── main.ts            # Phaserエントリー
+│       ├── types/
+│       │   └── game.ts        # 型定義
 │       └── scenes/
-│           └── GameScene.js   # メインゲームシーン
+│           └── GameScene.ts   # メインゲームシーン
 │
 └── README.md
 ```
@@ -57,8 +59,8 @@ npm run dev -- --host
 ```bash
 # バックエンド
 cd backend
-poetry install
-poetry run uvicorn app.main:app --reload
+pip install -r requirements.txt
+uvicorn app.main:app --reload
 
 # フロントエンド（別ターミナル）
 cd frontend
@@ -121,6 +123,32 @@ npm run dev
 
 ---
 
+## 🔧 型定義
+
+`frontend/src/types/game.ts` に型定義があります：
+
+```typescript
+// モンスタータイプ
+type MonsterType = 'slime' | 'goblin' | 'dragon' | 'skeleton' | 'ghost';
+
+// ゲーム初期状態（APIレスポンス）
+interface GameInitialState {
+  map: MapData;
+  monsters: MonsterPosition[];
+  player: Player;
+  monsterData: Record<MonsterType, MonsterData>;
+}
+
+// Phaser Graphics拡張
+interface MonsterGraphics extends Phaser.GameObjects.Graphics {
+  monsterType: MonsterType;
+  monsterInfo: MonsterData;
+  animFrame: number;
+}
+```
+
+---
+
 ## 🛠️ カスタマイズ
 
 ### モンスターを追加（バックエンド）
@@ -144,13 +172,21 @@ MONSTERS = {
 
 ### モンスターの描画（フロントエンド）
 
-`frontend/src/scenes/GameScene.js` の `drawMonster` に追加:
+`frontend/src/scenes/GameScene.ts` の `drawMonster` に追加:
 
-```javascript
+```typescript
 case 'my_monster':
   g.fillStyle(0xFF0000, 1);
   g.fillCircle(0, 0, 6*s);
   break;
+```
+
+### 型定義の追加
+
+`frontend/src/types/game.ts` の `MonsterType` に追加:
+
+```typescript
+export type MonsterType = 'slime' | 'goblin' | 'dragon' | 'skeleton' | 'ghost' | 'my_monster';
 ```
 
 ---
@@ -158,5 +194,5 @@ case 'my_monster':
 ## 📝 技術スタック
 
 - **Backend**: FastAPI, Python 3.12
-- **Frontend**: Phaser 3, Vite, JavaScript
+- **Frontend**: Phaser 3, Vite, TypeScript
 - **Container**: Docker, devcontainer
