@@ -1,0 +1,40 @@
+{
+  "name": "pixel-rpg-phaser",
+  "dockerComposeFile": "./docker-compose.yml",
+  "service": "workspace",
+  "runServices": ["workspace"],
+  "containerUser": "root",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12"
+    },
+    "ghcr.io/devcontainers-extra/features/poetry:2": {
+      "version": "1.7.1"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20"
+    }
+  },
+  "workspaceFolder": "/app",
+  "postCreateCommand": "/bin/bash ./.devcontainer/postCreateCommand.sh",
+  "forwardPorts": [8001, 5173],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.black-formatter",
+        "bradlc.vscode-tailwindcss",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ],
+      "settings": {
+        "editor.tabSize": 2,
+        "editor.formatOnSave": true,
+        "[python]": {
+          "editor.defaultFormatter": "ms-python.black-formatter",
+          "editor.tabSize": 4
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+[tool.poetry]
+name = "pixel-rpg-backend"
+version = "0.1.0"
+description = "Pixel RPG Phaser backend"
+authors = ["Pixel RPG Team"]
+packages = [{ include = "app" }]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+fastapi = "0.109.0"
+uvicorn = { version = "0.27.0", extras = ["standard"] }
+pydantic = "2.5.3"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
